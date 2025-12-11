@@ -1,0 +1,19 @@
+  version: '3.8'
+  
+  services:
+    site-frontend:
+      image: nginx:alpine
+      container_name: landing-page
+      restart: always
+      ports:
+        - '18080:80'
+      # Temporary disabled volume mapping
+      # volumes:
+      #   - /root/site:/usr/share/nginx/html
+      networks:
+        - proxy-network
+  
+  networks:
+    proxy-network:
+      external: true
+  

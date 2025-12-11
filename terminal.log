@@ -1,0 +1,578 @@
+alcan@DESKTOP-R45E1OM:/mnt/c/Windows$ cd ~/
+alcan@DESKTOP-R45E1OM:~$ ls
+docker
+alcan@DESKTOP-R45E1OM:~$ cd docker/
+alcan@DESKTOP-R45E1OM:~/docker$ ls
+landing-page  nginx-proxy-maneger
+alcan@DESKTOP-R45E1OM:~/docker$ cd landing-page/
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker compose up -d
+WARN[0000] /home/alcan/docker/landing-page/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion      
+[+] up 11/11
+network proxy-network declared as external, but could not be found              15.2s 
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker compose ps
+WARN[0000] /home/alcan/docker/landing-page/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion      
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker netowork list
+docker: unknown command: docker netowork
+
+Run 'docker --help' for more information
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ ^Ccker netowork list
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ ^C
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker network list
+NETWORK ID     NAME      DRIVER    SCOPE
+c724ad10ec5a   bridge    bridge    local
+863d814f5864   host      host      local
+f0ecd0807078   none      null      local
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ ^C
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ ^C
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ ^C
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ ^C
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker network create proxy-network     
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker network create proxy-network     
+2852fea02baec7708a036e87aac1a1fdb6d2548edb48c30b762400dffdee7549
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker network list
+NETWORK ID     NAME            DRIVER    SCOPE
+c724ad10ec5a   bridge          bridge    local
+863d814f5864   host            host      local
+f0ecd0807078   none            null      local
+2852fea02bae   proxy-network   bridge    local
+2852fea02bae   proxy-network   bridge    local                                       n
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker compose up -d                     
+WARN[0000] /home/alcan/docker/landing-page/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion     
+[+] up 1/1
+ ✔ Container landing-page Created                                                0.3sn
+                                                                                      
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker compose ps                        
+WARN[0000] /home/alcan/docker/landing-page/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion     
+NAME           IMAGE          COMMAND                  SERVICE         CREATED       
+  STATUS         PORTS
+landing-page   nginx:alpine   "/docker-entrypoint.…"   site-frontend   4 seconds ago 
+  Up 3 seconds   80/tcp
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ ls /root/site
+ls: cannot access '/root/site': Permission denied
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ sudo /root/site
+[sudo] password for alcan: 
+sudo: /root/site: command not found
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ sudo ls /root/site
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ sudo ls -l /root/site
+total 0
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ sudo ls -ahl /root/site
+total 8.0K
+drwxr-xr-x 2 root root 4.0K Dec 11 08:33 .
+drwx------ 4 root root 4.0K Dec 11 08:33 ..
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ docker compose up -d
+WARN[0000] /home/alcan/docker/landing-page/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion    
+[+] up 1/1
+alcan@DESKTOP-R45E1OM:~/docker/landing-page$ cd ..                              1.0s 
+alcan@DESKTOP-R45E1OM:~/docker$ cd nginx-proxy-maneger/
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$ docker compose pull
+WARN[0000] /home/alcan/docker/nginx-proxy-maneger/docker-compose.yaml: the attribute 
+`version` is obsolete, it will be ignored, please remove it to avoid potential confusion
+[+] pull 0/34
+[+] pull 0/34/nginx-proxy-manager:latest [⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 0/34/nginx-proxy-manager:latest [⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 0/34/nginx-proxy-manager:latest [⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 0/34/nginx-proxy-manager:latest [⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 0/34/nginx-proxy-manager:latest [⠀⠀⣿⣿⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 0/34/nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 0/34/nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 5/34/nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 9/34/nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 9/34/nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 10/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 11/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⣿⠀⣿⣿⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 11/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⠀⠀⣿⠀⠀⠀⣿⠀⣿⣿⣄⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 11/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⠀⠀⣿⠀⠀⠀⣿⠀⣿⣿⣄⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 12/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⠀⠀⣿⠀⠀⠀⣿⠀⣿⣿⣄⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 13/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⠀⠀⣿⠀⠀⣿⣿⠀⣿⣿⣄⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 14/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⠀⠀⠀⣿⣿⠀⣿⠀⠀⣿⣿⠀⣿⣿⣄⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀] Pulling 
+[+] pull 18/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⠀⠀⣿⣿⣿⣿⠀⠀⣿⣿⠀⣿⣿⣄⣿⣿⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀] Pulling 
+[+] pull 18/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⠀⠀⣿⣿⣿⣿⣿⠀⣿⣿⠀⣿⣿⣶⣿⣿⠀⣿⠀⠀⠀⣿⠀⠀⠀⠀] Pulling 
+[+] pull 19/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⠀⠀⣿⣿⣿⣿⣿⠀⣿⣿⠀⣿⣿⣶⣿⣿⠀⣿⠀⠀⠀⣿⠀⠀⠀⠀] Pulling 
+[+] pull 19/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⠀⠀⣿⣿⣿⣿⣿⠀⣿⣿⠀⣿⣿⣶⣿⣿⠀⣿⠀⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 19/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⠀⠀⣿⣿⣿⣿⣿⠀⣿⣿⠀⣿⣿⣶⣿⣿⠀⣿⠀⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 19/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⠀⠀⣿⣿⣿⣿⣿⠀⣿⣿⠀⣿⣿⣿⣿⣿⠀⣿⠀⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 21/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⠀⡀⣿⣿⣿⣿⣿⠀⣿⣿⠀⣿⣿⣿⣿⣿⣿⣿⠀⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 22/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⡀⡀⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⠀⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 22/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⡀⡀⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 22/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⡀⡀⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 22/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⡀⡀⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 22/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⡀⡀⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 22/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⡀⡀⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 22/34nginx-proxy-manager:latest [⠀⠀⣿⣿⣿⣿⣿⡀⡀⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 22/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⡀⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⣿⠀⠀⠀⠀] Pulling 
+[+] pull 23/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣄⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⣿⣿⠀⠀⠀] Pulling 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣄⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀] 28.12MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣄⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀] 28.12MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣄⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀] 29.17MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣄⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀] 29.17MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣄⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⡀⠀] 30.21MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣄⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⡀⠀] 32.31MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣄⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⡀⠀] 33.36MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣄⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⡀⠀] 34.41MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⡀⠀] 37.55MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⡀⠀] 37.55MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⣀⠀] 39.65MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⣀⠀] 39.65MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⣀⠀] 39.65MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⣀⠀]  40.7MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⠀] 41.75MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⡀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⠀] 41.75MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣄⠀] 43.85MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣤⣿⣿⣿⣿⣿⠀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣄⠀] 44.89MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣶⣿⣿⣿⣿⣿⡀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣄⠀] 48.04MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣶⣿⣿⣿⣿⣿⡀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣄⠀] 50.14MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣶⣿⣿⣿⣿⣿⡀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣄⠀] 50.14MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣶⣿⣿⣿⣿⣿⡀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣤⠀] 51.19MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣶⣿⣿⣿⣿⣿⡀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⣤⠀] 52.23MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣶⣿⣿⣿⣿⣿⡀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⣤⠀] 52.23MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣶⣿⣿⣿⣿⣿⡀⣿⣿⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⣤⠀] 53.28MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣶⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⣤⠀] 55.38MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣶⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⣦⠀] 57.48MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣷⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⣦⠀] 58.53MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⠀⣿⣿⣿⣿⣿⣀⣷⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⣶⠀] 59.57MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣤⣶⠀] 62.95MB 
+[+] pull 24/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣤⣶⠀] 62.95MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣤⣶⠀]    64MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣤⣶⠀] 66.09MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣤⣷⠀] 67.14MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣤⣷⠀] 67.14MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣷⠀] 69.24MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣿⠀] 69.62MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣿⠀] 72.77MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣿⠀] 73.81MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⠀] 74.86MB 
+[+] pull 25/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⠀] 74.86MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⠀] 74.86MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣿⠀] 76.96MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣿⠀] 78.01MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣿⠀] 80.11MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣀⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣿⠀] 81.15MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣄⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 84.02MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣄⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 84.02MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣄⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 86.12MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣄⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 86.12MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣄⣿⣿⣿⣿⣿⣿⡀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 86.12MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣤⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 88.22MB 
+[+] pull 26/34nginx-proxy-manager:latest [⡀⡀⣿⣿⣿⣿⣿⣤⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 89.27MB 
+[+] pull 27/34nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣤⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 92.41MB 
+[+] pull 27/34nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣤⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 92.41MB 
+[+] pull 27/34nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣤⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 93.46MB 
+[+] pull 28/35nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣤⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀] 94.51MB 
+[+] pull 28/35nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣤⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿] 94.51MB[+] pull 28/35nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣤⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿] 96.61MB[+] pull 28/35nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣦⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿]  98.7MB[+] pull 28/35nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣦⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿] 99.75MB[+] pull 28/35nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣦⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿] 99.75MB[+] pull 28/35nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣦⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿] 100.8MB[+] pull 28/35nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣦⣿⣿⣿⣿⣿⣿⣀⣿⣿⣀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿] 102.9MB[+] pull 28/35nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣦⣿⣿⣿⣿⣿⣿⣀⣿⣿⣄⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿]   105MB[+] pull 28/35nginx-proxy[+] pull 29/35t [⡀⣀⣿⣿⣿⣿⣿⣦[+] pull 29/35⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀[+] p[+] pull 29/35jc21/nginx-proxy-manager:latest [⡀⣀⣿⣿⣿⣿⣿⣦⣿⣿⣿⣿⣿⣿⣀⣿⣿⣄⣿⣿⣿⣿ ⠼ Image jc21/nginx-proxy-mana ⠴ Image jc21/nginx-proxy-mana ⠦ Ima[+] pull 29/35nginx-proxy-manager:latest [⣄⣦⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⣿⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿] 171.6MB / 381.5MB Pulling                          34.1s 
+[+] pull 29/35nginx-proxy-manager:latest [⣄⣦⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⣿⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿] 172.7MB / 381.5MB Pulling                          34.3s 
+[+] pull 35/35nginx-proxy-manager:latest [⣄⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣿⣿⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿] 176.9MB / 381.5MB Pulling                          34.5s 
+ ✔ Image jc21/nginx-proxy-manager:latest Pulled                                                                                  62.4s 
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$ docker compose up -d
+WARN[0000] /home/alcan/docker/nginx-proxy-maneger/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please 
+remove it to avoid potential confusion
+[+] up 1/1
+ ✔ Container nginx-proxy-maneger-app-1 Created                                                                                   17.5s 
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$ docker compose ps
+WARN[0000] /home/alcan/docker/nginx-proxy-maneger/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please 
+remove it to avoid potential confusion
+NAME                        IMAGE                             COMMAND   SERVICE   CREATED          STATUS        PORTS
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1f56cad7415   landing-page   0.00%     8.047MiB / 15.55GiB   0.05%     4.35kB / 2.15kB   2.4MB / 12.3kB   9
+
+^Calcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$ docker compose logs -f
+WARN[0000] /home/alcan/docker/nginx-proxy-maneger/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please 
+remove it to avoid potential confusion
+app-1  | ❯ Configuring npm user ...
+app-1  | useradd warning: npm's uid 0 outside of the UID_MIN 1000 and UID_MAX 60000 range.
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1  | ❯ Configuring npm user ...
+app-1  | 0
+app-1  | usermod: no changes
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1  | ❯ Configuring npm user ...
+app-1  | 0
+app-1  | usermod: no changes
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1  | ❯ Configuring npm user ...
+app-1  | 0
+app-1  | usermod: no changes
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1  | ❯ Configuring npm user ...
+app-1  | 0
+app-1  | usermod: no changes
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1  | ❯ Configuring npm user ...
+app-1  | 0
+app-1  | usermod: no changes
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1  | ❯ Configuring npm user ...
+app-1  | 0
+app-1  | usermod: no changes
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1  | ❯ Configuring npm user ...
+app-1  | 0
+app-1  | usermod: no changes
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1 exited with code 0 (restarting)
+app-1  | ❯ Configuring npm user ...
+app-1  | 0
+app-1  | usermod: no changes
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1 exited with code 0 (restarting)
+app-1  | ❯ Configuring npm user ...
+app-1  | 0
+app-1  | usermod: no changes
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | --------------------------------------
+app-1  | ERROR: /etc/letsencrypt is not mounted! Check your docker configuration.
+app-1  | --------------------------------------
+app-1  | s6-rc: warning: unable to start service prepare: command exited 1
+app-1  | /run/s6/basedir/scripts/rc.init: warning: s6-rc failed to properly bring all the services up! Check your logs (in /run/uncaught-logs/current if you have in-container logging) for more information.
+app-1 exited with code 0 (restarting)
+^C
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$ ^C
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$ ^C
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$ docker compose up -d
+WARN[0000] /home/alcan/docker/nginx-proxy-maneger/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please 
+remove it to avoid potential confusion
+[+] up 1/1
+ ✔ Container nginx-proxy-maneger-app-1 Recreated                                                                                  0.4s 
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$ docker compose logs -f
+WARN[0000] /home/alcan/docker/nginx-proxy-maneger/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please 
+remove it to avoid potential confusion
+app-1  | ❯ Configuring npm user ...
+app-1  | useradd warning: npm's uid 0 outside of the UID_MIN 1000 and UID_MAX 60000 range.
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | ❯ Setting ownership ...
+app-1  | - /data ...
+app-1  |     SKIPPED
+app-1  | - /etc/letsencrypt ...
+app-1  |     SKIPPED
+app-1  | - /run/nginx ...
+app-1  |     SKIPPED
+app-1  | - /tmp/nginx ...
+app-1  |     SKIPPED
+app-1  | - /var/cache/nginx ...
+app-1  |     SKIPPED
+app-1  | - /var/lib/logrotate ...
+app-1  |     SKIPPED
+app-1  | - /var/lib/nginx ...
+app-1  |     SKIPPED
+app-1  | - /var/log/nginx ...
+app-1  |     SKIPPED
+app-1  | - /etc/nginx/nginx ...
+app-1  |     SKIPPED
+app-1  | - /etc/nginx/nginx.conf ...
+app-1  |     SKIPPED
+app-1  | - /etc/nginx/conf.d ...
+app-1  |     SKIPPED
+app-1  | ❯ Changing ownership of certbot directories, this may take some time ...
+app-1  | - /opt/certbot ...
+app-1  |     SKIPPED
+app-1  | - /opt/certbot/bin ...
+app-1  |     SKIPPED
+app-1  | - /opt/certbot/lib/python3.11/site-packages ...
+app-1  |     SKIPPED
+app-1  | ❯ Dynamic resolvers ...
+app-1  | ❯ IPv6 ...
+app-1  | Enabling IPV6 in hosts in: /etc/nginx/conf.d
+app-1  | - /etc/nginx/conf.d/default.conf
+app-1  | - /etc/nginx/conf.d/production.conf
+app-1  | - /etc/nginx/conf.d/include/block-exploits.conf
+app-1  | - /etc/nginx/conf.d/include/ssl-cache-stream.conf
+app-1  | - /etc/nginx/conf.d/include/proxy.conf
+app-1  | - /etc/nginx/conf.d/include/ip_ranges.conf
+app-1  | - /etc/nginx/conf.d/include/ssl-ciphers.conf
+app-1  | - /etc/nginx/conf.d/include/letsencrypt-acme-challenge.conf
+app-1  | - /etc/nginx/conf.d/include/force-ssl.conf
+app-1  | - /etc/nginx/conf.d/include/ssl-cache.conf
+app-1  | - /etc/nginx/conf.d/include/log.conf
+app-1  | - /etc/nginx/conf.d/include/assets.conf
+app-1  | - /etc/nginx/conf.d/include/resolvers.conf
+app-1  | Enabling IPV6 in hosts in: /data/nginx
+app-1  | ❯ Docker secrets ...
+app-1  | 
+app-1  | -------------------------------------
+app-1  |  _   _ ____  __  __
+app-1  | | \ | |  _ \|  \/  |
+app-1  | |  \| | |_) | |\/| |
+app-1  | | |\  |  __/| |  | |
+app-1  | |_| \_|_|   |_|  |_|
+app-1  | -------------------------------------
+app-1  | User:  npm PUID:0 ID:0 GROUP:0
+app-1  | Group: npm PGID:0 ID:0
+app-1  | -------------------------------------
+app-1  | 
+app-1  | ❯ Starting nginx ...
+app-1  | ❯ Starting backend ...
+app-1  | [12/11/2025] [11:41:54 AM] [Global   ] › ℹ  info      Using Sqlite: /data/database.sqlite
+app-1  | [12/11/2025] [11:41:54 AM] [Global   ] › ℹ  info      Creating a new JWT key pair...
+app-1  | [12/11/2025] [11:41:59 AM] [Global   ] › ℹ  info      Wrote JWT key pair to config file: /data/keys.json
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      Current database version: none
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] auth Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] user Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] user_permission Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] proxy_host Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] redirection_host Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] dead_host Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] stream Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] access_list Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] certificate Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] access_list_auth Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] audit_log Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [websockets] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [websockets] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [forward_host] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [forward_host] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [http2_support] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [http2_support] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [http2_support] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [http2_support] dead_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [forward_scheme] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [forward_scheme] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] dead_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] stream Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [custom_locations] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [custom_locations] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [hsts] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [hsts] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [hsts] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [hsts] dead_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [settings] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [settings] setting Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client] access_list_client Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client] access_list Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client_fix] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client_fix] access_list Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [pass_auth] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [pass_auth] access_list Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirection_scheme] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirection_scheme] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirection_status_code] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirection_status_code] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_domain] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_domain] stream Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_domain] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_ssl] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_ssl] stream Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirect_auto_scheme] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirect_auto_scheme] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Setup    ] › ℹ  info      Default settings added
+app-1  | [12/11/2025] [11:42:00 AM] [Setup    ] › ℹ  info      Logrotate Timer initialized
+app-1  | [12/11/2025] [11:42:00 AM] [Setup    ] › ℹ  info      Logrotate completed.
+app-1  | [12/11/2025] [11:42:00 AM] [Global   ] › ℹ  info      IP Ranges fetch is enabled
+app-1  | [12/11/2025] [11:42:00 AM] [IP Ranges] › ℹ  info      Fetching IP Ranges from online services...
+app-1  | [12/11/2025] [11:42:00 AM] [IP Ranges] › ℹ  info      Fetching https://ip-ranges.amazonaws.com/ip-ranges.json
+app-1  | [12/11/2025] [11:42:00 AM] [IP Ranges] › ℹ  info      Fetching https://www.cloudflare.com/ips-v4
+app-1  | [12/11/2025] [11:42:00 AM] [IP Ranges] › ℹ  info      Fetching https://www.cloudflare.com/ips-v6
+app-1  | [12/11/2025] [11:42:01 AM] [SSL      ] › ℹ  info      Let's Encrypt Renewal Timer initialized
+app-1  | [12/11/2025] [11:42:01 AM] [SSL      ] › ℹ  info      Renewing SSL certs expiring within 30 days ...
+app-1  | [12/11/2025] [11:42:01 AM] [IP Ranges] › ℹ  info      IP Ranges Renewal Timer initialized
+app-1  | [12/11/2025] [11:42:01 AM] [Global   ] › ℹ  info      Backend PID 183 listening on port 3000 ...
+app-1  | [12/11/2025] [11:42:01 AM] [SSL      ] › ℹ  info      Completed SSL cert renew process
+^C
+alcan@DESKTOP-R45E1OM:~/docker/nginx-proxy-maneger$ docker compose logs -f
+WARN[0000] /home/alcan/docker/nginx-proxy-maneger/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please 
+remove it to avoid potential confusion
+app-1  | ❯ Configuring npm user ...
+app-1  | useradd warning: npm's uid 0 outside of the UID_MIN 1000 and UID_MAX 60000 range.
+app-1  | ❯ Configuring npm group ...
+app-1  | ❯ Checking paths ...
+app-1  | ❯ Setting ownership ...
+app-1  | - /data ...
+app-1  |     SKIPPED
+app-1  | - /etc/letsencrypt ...
+app-1  |     SKIPPED
+app-1  | - /run/nginx ...
+app-1  |     SKIPPED
+app-1  | - /tmp/nginx ...
+app-1  |     SKIPPED
+app-1  | - /var/cache/nginx ...
+app-1  |     SKIPPED
+app-1  | - /var/lib/logrotate ...
+app-1  |     SKIPPED
+app-1  | - /var/lib/nginx ...
+app-1  |     SKIPPED
+app-1  | - /var/log/nginx ...
+app-1  |     SKIPPED
+app-1  | - /etc/nginx/nginx ...
+app-1  |     SKIPPED
+app-1  | - /etc/nginx/nginx.conf ...
+app-1  |     SKIPPED
+app-1  | - /etc/nginx/conf.d ...
+app-1  |     SKIPPED
+app-1  | ❯ Changing ownership of certbot directories, this may take some time ...
+app-1  | - /opt/certbot ...
+app-1  |     SKIPPED
+app-1  | - /opt/certbot/bin ...
+app-1  |     SKIPPED
+app-1  | - /opt/certbot/lib/python3.11/site-packages ...
+app-1  |     SKIPPED
+app-1  | ❯ Dynamic resolvers ...
+app-1  | ❯ IPv6 ...
+app-1  | Enabling IPV6 in hosts in: /etc/nginx/conf.d
+app-1  | - /etc/nginx/conf.d/default.conf
+app-1  | - /etc/nginx/conf.d/production.conf
+app-1  | - /etc/nginx/conf.d/include/block-exploits.conf
+app-1  | - /etc/nginx/conf.d/include/ssl-cache-stream.conf
+app-1  | - /etc/nginx/conf.d/include/proxy.conf
+app-1  | - /etc/nginx/conf.d/include/ip_ranges.conf
+app-1  | - /etc/nginx/conf.d/include/ssl-ciphers.conf
+app-1  | - /etc/nginx/conf.d/include/letsencrypt-acme-challenge.conf
+app-1  | - /etc/nginx/conf.d/include/force-ssl.conf
+app-1  | - /etc/nginx/conf.d/include/ssl-cache.conf
+app-1  | - /etc/nginx/conf.d/include/log.conf
+app-1  | - /etc/nginx/conf.d/include/assets.conf
+app-1  | - /etc/nginx/conf.d/include/resolvers.conf
+app-1  | Enabling IPV6 in hosts in: /data/nginx
+app-1  | ❯ Docker secrets ...
+app-1  | 
+app-1  | -------------------------------------
+app-1  |  _   _ ____  __  __
+app-1  | | \ | |  _ \|  \/  |
+app-1  | |  \| | |_) | |\/| |
+app-1  | | |\  |  __/| |  | |
+app-1  | |_| \_|_|   |_|  |_|
+app-1  | -------------------------------------
+app-1  | User:  npm PUID:0 ID:0 GROUP:0
+app-1  | Group: npm PGID:0 ID:0
+app-1  | -------------------------------------
+app-1  | 
+app-1  | ❯ Starting nginx ...
+app-1  | ❯ Starting backend ...
+app-1  | [12/11/2025] [11:41:54 AM] [Global   ] › ℹ  info      Using Sqlite: /data/database.sqlite
+app-1  | [12/11/2025] [11:41:54 AM] [Global   ] › ℹ  info      Creating a new JWT key pair...
+app-1  | [12/11/2025] [11:41:59 AM] [Global   ] › ℹ  info      Wrote JWT key pair to config file: /data/keys.json
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      Current database version: none
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] auth Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] user Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] user_permission Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] proxy_host Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] redirection_host Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] dead_host Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] stream Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] access_list Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] certificate Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] access_list_auth Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [initial-schema] audit_log Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [websockets] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [websockets] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [forward_host] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [forward_host] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [http2_support] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [http2_support] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [http2_support] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [http2_support] dead_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [forward_scheme] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [forward_scheme] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] dead_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [disabled] stream Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [custom_locations] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [custom_locations] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [hsts] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [hsts] proxy_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [hsts] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [hsts] dead_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [settings] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [settings] setting Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client] access_list_client Table created
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client] access_list Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client_fix] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [access_list_client_fix] access_list Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [pass_auth] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [pass_auth] access_list Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirection_scheme] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirection_scheme] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirection_status_code] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirection_status_code] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_domain] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_domain] stream Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_domain] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_ssl] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [stream_ssl] stream Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirect_auto_scheme] Migrating Up...
+app-1  | [12/11/2025] [11:42:00 AM] [Migrate  ] › ℹ  info      [redirect_auto_scheme] redirection_host Table altered
+app-1  | [12/11/2025] [11:42:00 AM] [Setup    ] › ℹ  info      Default settings added
+app-1  | [12/11/2025] [11:42:00 AM] [Setup    ] › ℹ  info      Logrotate Timer initialized
+app-1  | [12/11/2025] [11:42:00 AM] [Setup    ] › ℹ  info      Logrotate completed.
+app-1  | [12/11/2025] [11:42:00 AM] [Global   ] › ℹ  info      IP Ranges fetch is enabled
+app-1  | [12/11/2025] [11:42:00 AM] [IP Ranges] › ℹ  info      Fetching IP Ranges from online services...
+app-1  | [12/11/2025] [11:42:00 AM] [IP Ranges] › ℹ  info      Fetching https://ip-ranges.amazonaws.com/ip-ranges.json
+app-1  | [12/11/2025] [11:42:00 AM] [IP Ranges] › ℹ  info      Fetching https://www.cloudflare.com/ips-v4
+app-1  | [12/11/2025] [11:42:00 AM] [IP Ranges] › ℹ  info      Fetching https://www.cloudflare.com/ips-v6
+app-1  | [12/11/2025] [11:42:01 AM] [SSL      ] › ℹ  info      Let's Encrypt Renewal Timer initialized
+app-1  | [12/11/2025] [11:42:01 AM] [SSL      ] › ℹ  info      Renewing SSL certs expiring within 30 days ...
+app-1  | [12/11/2025] [11:42:01 AM] [IP Ranges] › ℹ  info      IP Ranges Renewal Timer initialized
+app-1  | [12/11/2025] [11:42:01 AM] [Global   ] › ℹ  info      Backend PID 183 listening on port 3000 ...
+app-1  | [12/11/2025] [11:42:01 AM] [SSL      ] › ℹ  info      Completed SSL cert renew process
+app-1  | [12/11/2025] [11:43:13 AM] [Express  ] › ℹ  info      Creating a new user in setup mode
+app-1  | [12/11/2025] [11:43:14 AM] [Remote Version] › ℹ  info      Fetching https://api.github.com/repos/NginxProxyManager/nginx-proxy-manager/releases/latest
+app-1  | [12/11/2025] [11:47:08 AM] [Nginx    ] › ℹ  info      Reloading Nginx
+^[alanding-page.localhost
